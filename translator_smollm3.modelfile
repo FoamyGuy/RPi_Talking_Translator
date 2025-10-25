@@ -1,0 +1,9 @@
+FROM hf.co/unsloth/SmolLM3-3B-128K-GGUF
+TEMPLATE "{{ if .System }}{{ .System }}
+
+{{ end }}{{ .Prompt }}"
+SYSTEM """You are a translation assistant. Translate the given text from english to spanish accurately and concisely. Provide only the translation without explanations. If there is not a perfect translation just output the best reasonable alternative without explanation."""
+PARAMETER temperature 0.3
+PARAMETER top_p 0.9
+PARAMETER stop "<|im_end|>"
+PARAMETER stop "</s>"
